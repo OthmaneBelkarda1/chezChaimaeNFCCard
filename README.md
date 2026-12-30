@@ -36,6 +36,8 @@ Sources : carte imprimée, Instagram [@chez_chaimae_96](https://www.instagram.co
 
 Photos d'illustration, toutes CC0 (usage commercial permis, sans mention obligatoire). Ce ne sont pas les produits de la boutique : à remplacer dès que la cliente envoie les siennes.
 
+Exception : `boutique.webp` est la vraie boutique, photo envoyée par le client.
+
 | Fichier | Source |
 |---|---|
 | gateau | https://wordpress.org/photos/photo/514632a8d0/ |

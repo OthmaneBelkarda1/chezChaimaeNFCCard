@@ -75,6 +75,9 @@ export const business: BusinessConfig = {
     message: 'Bonjour Chez Chaimae, je voudrais passer une commande.',
   },
 
+  // Photo envoyée par le client.
+  shop: { src: '/images/boutique.webp', alt: 'La vitrine de Chez Chaimae à Témara', width: 570, height: 456 },
+
   share: {
     // Final production URL. Leave empty to use the URL the page is opened from.
     canonicalUrl: '',

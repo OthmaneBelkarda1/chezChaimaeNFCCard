@@ -10,7 +10,7 @@ export default function LocationSection() {
 
 function Location() {
   const toast = useToast()
-  const { contact, company, social } = business
+  const { contact, company, shop, social } = business
   const address = fullAddress(business)
   const embed = mapEmbedLink(business)
   const listing = listingLink(business)
@@ -31,8 +31,11 @@ function Location() {
 
   return (
     <section id="adresse" aria-labelledby="adresse-title" className="bg-cream pt-12 pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+2rem))] text-plum lg:py-20">
-      <div className="container-x lg:grid lg:grid-cols-2 lg:items-center lg:gap-14">
+      <div className="container-x lg:grid lg:grid-cols-2 lg:gap-14">
         <div>
+          {shop && (
+            <img src={shop.src} alt={shop.alt} width={shop.width} height={shop.height} loading="lazy" decoding="async" className="mb-7 h-auto w-full rounded-2xl" />
+          )}
           <h2 id="adresse-title" className="font-logo text-[clamp(1.75rem,7.6vw,2.6rem)] leading-[1.12] font-bold">Passez nous voir</h2>
           {contact.address && (
             <address className="mt-3 text-[16px] leading-relaxed not-italic">
@@ -89,7 +92,7 @@ function Location() {
             loading="lazy"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
-            className="mt-6 block h-72 w-full rounded-2xl bg-surface lg:mt-0 lg:h-96"
+            className="mt-6 block h-72 w-full rounded-2xl bg-surface lg:mt-0 lg:h-full"
           />
         )}
       </div>

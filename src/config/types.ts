@@ -153,6 +153,8 @@ export interface BusinessConfig {
   /** Photos at the top of the card, in /public: large, front (gold edge) and small. */
   hero: { main: string; front: string; small: string }
   products: ProductsConfig
+  /** Optional photo of the shop, shown in the location section. */
+  shop?: { src: string; alt: string; width: number; height: number }
   share: {
     /**
      * Canonical public URL used for the QR code and sharing. When empty, the
