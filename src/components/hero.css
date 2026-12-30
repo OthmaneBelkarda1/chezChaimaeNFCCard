@@ -1,0 +1,23 @@
+/* The drawing runs off the top-left corner, like the photos of the printed card. */
+.hero-art {
+  display: block;
+  width: min(100%, 370px);
+  margin: -28px auto 10px -22px;
+  overflow: visible;
+}
+@media (min-width: 480px) {
+  .hero-art { margin-inline: auto; }
+}
+@media (min-width: 1024px) {
+  .hero-art { width: 100%; margin: 0; }
+}
+
+.hx { animation: hx-in 0.75s var(--ease-soft) both; transform-box: fill-box; transform-origin: center; }
+.hx-2 { animation-delay: 0.14s; }
+.hx-3 { animation-delay: 0.26s; }
+@keyframes hx-in {
+  from { opacity: 0; transform: translateX(-36px) scale(0.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx { animation: none; }
+}

@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/lora/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/kaushan-script/latin-400.css';
+
+/* Brand tokens. The values used come from src/config/business.ts (written on <html> by vite.config.ts). */
+@theme {
+  --color-cream: #23283a;
+  --color-blush: #30364b;
+  --color-berry: #f5ae2e;
+  --color-berry-dark: #e59a17;
+  --color-rose: #d79c5d;
+  --color-plum: #fff8eb;
+  --color-muted: #bdc1cf;
+  --color-line: #444b63;
+  --color-gold: #f5ae2e;
+  --color-surface: #2b3146;
+  --color-on-primary: #23283a;
+
+  --font-display: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* Kaushan Script: the brush lettering of the printed card; Lora: its serif. */
+  --font-script: 'Kaushan Script', cursive;
+  --font-logo: 'Lora Variable', 'Lora', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-plum antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-rose) 40%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-berry);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1080px] px-5 sm:px-8;
+  }
+
+  /* Pressable surface: light scale feedback on touch. */
+  .pressable {
+    transition:
+      transform 0.3s var(--ease-soft),
+      background-color 0.3s var(--ease-soft),
+      border-color 0.3s var(--ease-soft),
+      box-shadow 0.3s var(--ease-soft);
+  }
+  .pressable:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Entrance of the profile block. Plain CSS: it must not wait for JavaScript. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+.rise-in { animation: rise-in 0.6s var(--ease-soft) both; }
+@media (prefers-reduced-motion: reduce) {
+  .rise-in { animation: none; }
+}

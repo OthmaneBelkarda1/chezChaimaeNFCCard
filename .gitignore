@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.vercel
+# Original client files (photo of the printed card): not published
+source-photos
+.dist

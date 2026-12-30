@@ -1,0 +1,46 @@
+/* Seven flat-top hexagons in columns of 2, 3 and 2. */
+.comb {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 1.5rem auto 0;
+  aspect-ratio: 2.5 / 2.598;
+}
+.comb-cell {
+  --hex: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  position: absolute;
+  width: 40%;
+  height: 33.333%;
+  scale: 0.96;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  clip-path: var(--hex);
+  background: #23283a;
+  color: #fff8eb;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s, scale 0.3s var(--ease-soft);
+}
+.comb-cell:nth-child(1) { left: 0; top: 16.667%; }
+.comb-cell:nth-child(2) { left: 0; top: 50%; }
+.comb-cell:nth-child(3) { left: 30%; top: 0; }
+.comb-cell:nth-child(4) { left: 30%; top: 33.333%; }
+.comb-cell:nth-child(5) { left: 30%; top: 66.667%; }
+.comb-cell:nth-child(6) { left: 60%; top: 16.667%; }
+.comb-cell:nth-child(7) { left: 60%; top: 50%; }
+
+.comb-cell svg { width: 47%; transition: transform 0.35s var(--ease-soft); }
+.comb-cell span { font-size: clamp(11px, 3.4vw, 15px); font-weight: 600; line-height: 1.2; }
+.comb-cell:hover { background: #343b52; }
+.comb-cell:active { scale: 0.91; }
+.comb-cell[aria-pressed='true'] { background: #f5ae2e; color: #23283a; }
+.comb-cell[aria-pressed='true'] svg { animation: bite 0.45s var(--ease-soft); }
+/* The outline would be cut by the hexagon: the label is underlined instead. */
+.comb-cell:focus-visible { outline: none; }
+.comb-cell:focus-visible span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
+
+@keyframes bite {
+  40% { transform: scale(1.22) rotate(-9deg); }
+}
