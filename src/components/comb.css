@@ -12,16 +12,11 @@
   width: 40%;
   height: 33.333%;
   scale: 0.96;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
   clip-path: var(--hex);
-  background: #23283a;
-  color: #fff8eb;
+  background: #f5ae2e;
+  color: #fff;
   cursor: pointer;
-  transition: background-color 0.25s, color 0.25s, scale 0.3s var(--ease-soft);
+  transition: scale 0.3s var(--ease-soft);
 }
 .comb-cell:nth-child(1) { left: 0; top: 16.667%; }
 .comb-cell:nth-child(2) { left: 0; top: 50%; }
@@ -31,16 +26,30 @@
 .comb-cell:nth-child(6) { left: 60%; top: 16.667%; }
 .comb-cell:nth-child(7) { left: 60%; top: 50%; }
 
-.comb-cell svg { width: 47%; transition: transform 0.35s var(--ease-soft); }
-.comb-cell span { font-size: clamp(11px, 3.4vw, 15px); font-weight: 600; line-height: 1.2; }
-.comb-cell:hover { background: #343b52; }
+/* The photo fills the cell; once chosen it shrinks and the gold edge appears. */
+.comb-cell img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: var(--hex);
+  transition: scale 0.35s var(--ease-soft);
+}
+.comb-cell span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26px 0 9px;
+  background: linear-gradient(transparent, rgb(20 23 36 / 0.88) 62%);
+  font-size: clamp(11px, 3.4vw, 15px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+.comb-cell:hover img { scale: 1.05; }
 .comb-cell:active { scale: 0.91; }
-.comb-cell[aria-pressed='true'] { background: #f5ae2e; color: #23283a; }
-.comb-cell[aria-pressed='true'] svg { animation: bite 0.45s var(--ease-soft); }
+.comb-cell[aria-pressed='true'] img { scale: 0.9; }
+.comb-cell[aria-pressed='true'] span { padding-top: 7px; background: #f5ae2e; color: #23283a; }
 /* The outline would be cut by the hexagon: the label is underlined instead. */
 .comb-cell:focus-visible { outline: none; }
 .comb-cell:focus-visible span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; }
-
-@keyframes bite {
-  40% { transform: scale(1.22) rotate(-9deg); }
-}

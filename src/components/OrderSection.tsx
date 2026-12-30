@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import business from '../config/business'
 import { messageLink } from '../lib/links'
-import { PASTRIES } from '../lib/pastries'
 import Reveal from './ui/Reveal'
 import { WhatsAppIcon } from './ui/icons'
 import './comb.css'
@@ -25,8 +24,8 @@ export default function OrderSection() {
           <p className="mt-2 text-[15px] leading-relaxed text-[#5A5B69]">{order.subtitle}</p>
           <div role="group" aria-labelledby="commande-title" className="comb">
             {order.items.map((item) => (
-              <button key={item.id} type="button" aria-pressed={picked.includes(item.title)} onClick={() => toggle(item.title)} className="comb-cell">
-                <svg viewBox="0 0 100 100" aria-hidden dangerouslySetInnerHTML={{ __html: PASTRIES[item.id] }} />
+              <button key={item.title} type="button" aria-pressed={picked.includes(item.title)} onClick={() => toggle(item.title)} className="comb-cell">
+                <img src={item.photo} alt="" width={440} height={381} loading="lazy" decoding="async" />
                 <span>{item.title}</span>
               </button>
             ))}

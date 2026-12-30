@@ -9,7 +9,6 @@
  * read at build time (see vite.config.ts) to generate `/contact.vcf`.
  */
 
-import type { PastryId } from '../lib/pastries'
 
 export interface BrandTheme {
   /** Page background (very light). */
@@ -120,8 +119,8 @@ export interface ContactConfig {
 export interface OrderConfig {
   title: string
   subtitle: string
-  /** Exactly 7 (columns of 2, 3 and 2); `id` picks the drawing in src/lib/pastries.ts. */
-  items: { id: PastryId; title: string }[]
+  /** Exactly 7 (columns of 2, 3 and 2). Photos in /public, ratio 1 : 0.866. */
+  items: { title: string; photo: string }[]
   timingLabel: string
   timings: string[]
   cta: string
@@ -153,6 +152,8 @@ export interface BusinessConfig {
   profile: ProfileConfig
   contact: ContactConfig
   theme: BrandTheme
+  /** Photos at the top of the card, in /public: large, front (gold edge) and small. */
+  hero: { main: string; front: string; small: string }
   order: OrderConfig
   share: {
     /**

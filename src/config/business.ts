@@ -55,18 +55,21 @@ export const business: BusinessConfig = {
     scheme: 'dark',
   },
 
+  // Photos libres de droits (CC0), à remplacer par celles de la boutique. Voir README.md.
+  hero: { main: '/images/gateau.webp', front: '/images/pile.webp', small: '/images/pizzas.webp' },
+
   order: {
     title: 'Qu’est-ce qui vous fait envie ?',
     subtitle: 'Touchez vos envies, votre message WhatsApp s’écrit tout seul.',
     // Sucré : bio Instagram. Mini pizzas : vitrine photographiée par le client.
     items: [
-      { id: 'cookies', title: 'Cookies' },
-      { id: 'donuts', title: 'Donuts' },
-      { id: 'gateaux', title: 'Gâteaux' },
-      { id: 'pizzas', title: 'Mini pizzas' },
-      { id: 'tartes', title: 'Tartes' },
-      { id: 'pots', title: 'Desserts' },
-      { id: 'sales', title: 'Autres salés' },
+      { title: 'Cookies', photo: '/images/cookies.webp' },
+      { title: 'Donuts', photo: '/images/donuts.webp' },
+      { title: 'Gâteaux', photo: '/images/gateaux.webp' },
+      { title: 'Mini pizzas', photo: '/images/pizzas.webp' },
+      { title: 'Tartes', photo: '/images/tartes.webp' },
+      { title: 'Desserts', photo: '/images/desserts.webp' },
+      { title: 'Autres salés', photo: '/images/sales.webp' },
     ],
     timingLabel: 'Pour quand ?',
     timings: ['Aujourd’hui', 'Demain', 'Une fête'],

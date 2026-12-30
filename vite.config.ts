@@ -59,6 +59,7 @@ function htmlConfigPlugin(): Plugin {
         .replace(/%THEME_VARS%/g, vars)
         .replace(/%THEME_INK%/g, business.theme.ink)
         .replace(/%COLOR_SCHEME%/g, business.theme.scheme ?? 'light')
+        .replace(/%HERO_PHOTO%/g, business.hero.main)
         .replace(/%COMPANY%/g, esc(business.company.name))
     },
   }

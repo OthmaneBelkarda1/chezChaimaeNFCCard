@@ -1,10 +1,10 @@
 import { Share2 } from 'lucide-react'
 import business from '../config/business'
-import { ART_H, ART_W, HERO_ART } from '../lib/pastries'
+import { ART_H, ART_W, heroArt } from '../lib/heroArt'
 import ContactActions from './ContactActions'
 import './hero.css'
 
-/** Top of the page, after the printed card: pastries in their hexagons, the underlined name, the contact actions. */
+/** Top of the page, after the printed card: photos in their hexagons, the underlined name, the contact actions. */
 export default function Hero({ onShare }: { onShare: () => void }) {
   const { company, logo } = business
 
@@ -24,7 +24,7 @@ export default function Hero({ onShare }: { onShare: () => void }) {
           viewBox={`0 0 ${ART_W} ${ART_H}`}
           aria-hidden
           className="hero-art"
-          dangerouslySetInnerHTML={{ __html: HERO_ART }}
+          dangerouslySetInnerHTML={{ __html: heroArt(business) }}
         />
 
         <div className="mx-auto w-full max-w-[420px] text-center">

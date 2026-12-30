@@ -1,9 +1,9 @@
 import business from '../config/business'
-import { ART_H, ART_W, HERO_ART } from './pastries'
+import { ART_H, ART_W, heroArt } from './heroArt'
 import { directionsLink } from './links'
 
 /**
- * Printable PDF of the business card front, laid out after the printed one: pastries in hexagons on the left, name and contact on the right.
+ * Printable PDF of the business card front, laid out after the printed one: photos in hexagons on the left, name and contact on the right.
  *
  * The card is drawn with Canvas 2D in a 400×252 design space (same geometry as
  * the on-screen card), rendered at ~650 dpi, and wrapped in a minimal,
@@ -97,11 +97,25 @@ function rows() {
   return out
 }
 
-/** The pastry drawing as an image, large enough for print. */
+const dataUri = async (path: string) => {
+  const res = await fetch(path)
+  if (!res.ok) throw new Error(`${path}: ${res.status}`)
+  const blob = await res.blob()
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(reader.result as string)
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(blob)
+  })
+}
+
+/** The photos in their hexagons as one image, large enough for print. An SVG image cannot load files: they are embedded. */
 async function loadArt(): Promise<HTMLImageElement> {
+  const paths = Object.values(business.hero)
+  const uris = await Promise.all(paths.map(dataUri))
   const img = new Image()
   img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${ART_W * 4}" height="${ART_H * 4}" viewBox="0 0 ${ART_W} ${ART_H}">${HERO_ART}</svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${ART_W * 4}" height="${ART_H * 4}" viewBox="0 0 ${ART_W} ${ART_H}">${heroArt(business, (path) => uris[paths.indexOf(path)])}</svg>`,
   )}`
   await img.decode()
   return img
