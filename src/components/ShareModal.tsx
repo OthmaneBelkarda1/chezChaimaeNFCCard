@@ -50,7 +50,7 @@ export function ShareButtons({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   return (
     <div className="grid gap-2.5">
       {canNativeShare && (
-        <button type="button" onClick={share} className={`${base} bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] shadow-[0_12px_28px_-14px_rgba(242,182,50,0.4)] hover:brightness-110 font-display font-semibold text-on-primary`}>
+        <button type="button" onClick={share} className={`${base} bg-[linear-gradient(135deg,var(--color-berry),var(--color-berry-dark))] shadow-[0_12px_28px_-14px_rgba(142,20,41,0.45)] hover:brightness-110 font-display font-semibold text-on-primary`}>
           <Share2 size={17} strokeWidth={1.9} className="text-on-primary" />
           Partager la carte
         </button>

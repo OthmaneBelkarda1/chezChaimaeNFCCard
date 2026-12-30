@@ -150,7 +150,7 @@ export interface BusinessConfig {
   profile: ProfileConfig
   contact: ContactConfig
   theme: BrandTheme
-  /** Photos at the top of the card, in /public: large, front (gold edge) and small. */
+  /** Photos at the top of the card, in /public: large, front (coloured edge) and small. */
   hero: { main: string; front: string; small: string }
   products: ProductsConfig
   /** Optional photo of the shop, shown in the location section. */

@@ -39,20 +39,20 @@ export const business: BusinessConfig = {
     mapsCid: '1439195531790726965',
   },
 
-  // Couleurs de la carte : bleu nuit et or.
+  // Couleurs de la boutique : rose poudré de la vitrine, bordeaux de l’enseigne.
   theme: {
-    background: '#23283A',
-    soft: '#30364B',
-    primary: '#F5AE2E',
-    primaryDark: '#E59A17',
-    rose: '#D79C5D',
-    ink: '#FFF8EB',
-    surface: '#2B3146',
-    onPrimary: '#23283A',
-    muted: '#BDC1CF',
-    line: '#444B63',
-    gold: '#F5AE2E',
-    scheme: 'dark',
+    background: '#E9CFC8',
+    soft: '#F6E7E2',
+    primary: '#8E1429',
+    primaryDark: '#6E0F20',
+    rose: '#C7A49A',
+    ink: '#3B1118',
+    surface: '#FFF9F7',
+    onPrimary: '#FFF9F7',
+    muted: '#6B4548',
+    line: '#DDBDB5',
+    gold: '#8E1429',
+    scheme: 'light',
   },
 
   // Photos libres de droits (CC0), à remplacer par celles de la boutique. Voir README.md.

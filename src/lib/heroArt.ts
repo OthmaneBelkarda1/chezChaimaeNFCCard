@@ -13,12 +13,12 @@ const hex = (cx: number, cy: number, w: number) => {
   return `M${cx - w / 4} ${cy - h / 2}H${cx + w / 4}L${cx + w / 2} ${cy}L${cx + w / 4} ${cy + h / 2}H${cx - w / 4}L${cx - w / 2} ${cy}Z`
 }
 
-/** A photo cut to the hexagon, with an optional gold edge. */
-const frame = (n: number, src: string, cx: number, cy: number, w: number, gold: string, edge = 0) => {
+/** A photo cut to the hexagon, with an optional coloured edge. */
+const frame = (n: number, src: string, cx: number, cy: number, w: number, color: string, edge = 0) => {
   const inner = w - edge * 2
   const h = inner * 0.866
   return `<clipPath id="hx-clip-${n}"><path d="${hex(cx, cy, inner)}"/></clipPath><g class="hx hx-${n}">${
-    edge ? `<path d="${hex(cx, cy, w)}" fill="${gold}"/>` : ''
+    edge ? `<path d="${hex(cx, cy, w)}" fill="${color}"/>` : ''
   }<image href="${src}" x="${cx - inner / 2}" y="${cy - h / 2}" width="${inner}" height="${h}" preserveAspectRatio="xMidYMid slice" clip-path="url(#hx-clip-${n})"/></g>`
 }
 

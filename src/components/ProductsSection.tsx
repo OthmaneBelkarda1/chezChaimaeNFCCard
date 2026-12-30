@@ -9,13 +9,13 @@ export default function ProductsSection() {
   const { products } = business
 
   return (
-    <section id="produits" aria-labelledby="produits-title" className="bg-[#FFF3DE] py-12 text-[#23283A] lg:py-20">
+    <section id="produits" aria-labelledby="produits-title" className="bg-surface py-12 text-plum lg:py-20">
       <div className="container-x lg:grid lg:grid-cols-2 lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-14">
         <Reveal className="lg:row-start-2">
           <h2 id="produits-title" className="font-logo text-[clamp(1.75rem,7.6vw,2.6rem)] leading-[1.12] font-bold text-balance">
             {products.title}
           </h2>
-          <p className="mt-2 text-[15px] leading-relaxed text-[#5A5B69]">{products.subtitle}</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted">{products.subtitle}</p>
         </Reveal>
 
         <Reveal className="lg:col-start-2 lg:row-span-4 lg:row-start-1">

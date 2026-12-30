@@ -1,7 +1,20 @@
+import type { CSSProperties } from 'react'
 import { Copy, Navigation } from 'lucide-react'
 import business from '../config/business'
 import { directionsLink, fullAddress, hasLocation, listingLink, mapEmbedLink, telLink } from '../lib/links'
 import { useToast } from '../hooks/useToast'
+
+/** Burgundy band, like the curve on the shop's counter: same tokens, colours swapped. */
+const BAND = {
+  '--color-cream': business.theme.primaryDark,
+  '--color-plum': business.theme.surface,
+  '--color-muted': business.theme.background,
+  '--color-berry': business.theme.background,
+  '--color-berry-dark': business.theme.soft,
+  '--color-on-primary': business.theme.primaryDark,
+  '--color-surface': business.theme.primary,
+  '--color-line': '#A8485A',
+} as CSSProperties
 
 /** Rendered only when an address or a Google Maps link is configured. */
 export default function LocationSection() {
@@ -30,7 +43,7 @@ function Location() {
   }
 
   return (
-    <section id="adresse" aria-labelledby="adresse-title" className="bg-cream pt-12 pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+2rem))] text-plum lg:py-20">
+    <section id="adresse" aria-labelledby="adresse-title" style={BAND} className="bg-cream pt-12 pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+2rem))] text-plum lg:py-20">
       <div className="container-x lg:grid lg:grid-cols-2 lg:gap-14">
         <div>
           {shop && (

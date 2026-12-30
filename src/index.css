@@ -5,17 +5,17 @@
 
 /* Brand tokens. The values used come from src/config/business.ts (written on <html> by vite.config.ts). */
 @theme {
-  --color-cream: #23283a;
-  --color-blush: #30364b;
-  --color-berry: #f5ae2e;
-  --color-berry-dark: #e59a17;
-  --color-rose: #d79c5d;
-  --color-plum: #fff8eb;
-  --color-muted: #bdc1cf;
-  --color-line: #444b63;
-  --color-gold: #f5ae2e;
-  --color-surface: #2b3146;
-  --color-on-primary: #23283a;
+  --color-cream: #e9cfc8;
+  --color-blush: #f6e7e2;
+  --color-berry: #8e1429;
+  --color-berry-dark: #6e0f20;
+  --color-rose: #c7a49a;
+  --color-plum: #3b1118;
+  --color-muted: #6b4548;
+  --color-line: #ddbdb5;
+  --color-gold: #8e1429;
+  --color-surface: #fff9f7;
+  --color-on-primary: #fff9f7;
 
   --font-display: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
   /* Kaushan Script: the brush lettering of the printed card; Lora: its serif. */

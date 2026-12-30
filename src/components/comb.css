@@ -30,7 +30,7 @@
   position: absolute;
   inset: auto 0 0;
   padding: 26px 0 9px;
-  background: linear-gradient(transparent, rgb(20 23 36 / 0.88) 62%);
+  background: linear-gradient(transparent, rgb(59 12 22 / 0.9) 62%);
   font-size: clamp(11px, 3.4vw, 15px);
   font-weight: 700;
   line-height: 1.2;

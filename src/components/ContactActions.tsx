@@ -51,7 +51,7 @@ export default function ContactActions() {
   // Five tiles share a narrow phone width: tighter gap, padding and label.
   const five = actions.length === 5
   return (
-    <div id="contact-actions" className="rounded-[22px] bg-surface/90 p-2.5 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.35)] ring-1 ring-line backdrop-blur">
+    <div id="contact-actions" className="rounded-[22px] bg-surface/90 p-2.5 shadow-[0_24px_50px_-24px_rgba(59,17,24,0.35)] ring-1 ring-line backdrop-blur">
       <SaveContactButton />
 
       <ul className={`mt-2.5 grid ${five ? 'gap-1.5' : 'gap-2'} ${COLS[actions.length - 1]}`}>
