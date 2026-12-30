@@ -115,17 +115,15 @@ export interface ContactConfig {
   }
 }
 
-/** The honeycomb of pastries: the visitor's choices become a WhatsApp message. */
-export interface OrderConfig {
+/** The honeycomb of product photos, and the WhatsApp button. */
+export interface ProductsConfig {
   title: string
   subtitle: string
   /** Exactly 7 (columns of 2, 3 and 2). Photos in /public, ratio 1 : 0.866. */
   items: { title: string; photo: string }[]
-  timingLabel: string
-  timings: string[]
   cta: string
-  /** First line of the message. */
-  greeting: string
+  /** Prefilled WhatsApp message. */
+  message: string
 }
 
 export interface SocialLink {
@@ -154,7 +152,7 @@ export interface BusinessConfig {
   theme: BrandTheme
   /** Photos at the top of the card, in /public: large, front (gold edge) and small. */
   hero: { main: string; front: string; small: string }
-  order: OrderConfig
+  products: ProductsConfig
   share: {
     /**
      * Canonical public URL used for the QR code and sharing. When empty, the

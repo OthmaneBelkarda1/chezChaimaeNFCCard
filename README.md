@@ -18,8 +18,8 @@ Node ≥ 22.6 requis.
 ## Personnalisation
 
 - `src/config/business.ts` : toutes les données client (schéma dans `types.ts`).
-- `public/images/` : les photos (WebP, ratio 1 : 0,866), choisies dans `business.ts` (`hero` et `order.items`). Pour mettre celles de la boutique, remplacer les fichiers puis lancer `npm run render:assets`.
-- `src/components/OrderSection.tsx` : le nid d'abeille, dont les choix écrivent le message WhatsApp. Il attend exactement 7 produits.
+- `public/images/` : les photos (WebP, ratio 1 : 0,866), choisies dans `business.ts` (`hero` et `products.items`). Pour mettre celles de la boutique, remplacer les fichiers puis lancer `npm run render:assets`.
+- `src/components/ProductsSection.tsx` : les produits en nid d'abeille (exactement 7) et le bouton WhatsApp.
 
 `npm run build` écrit le contenu de la page dans `index.html` (`src/prerender.tsx`) : un composant ne doit pas utiliser `window` pendant son rendu.
 

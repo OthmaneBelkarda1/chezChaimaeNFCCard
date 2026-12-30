@@ -58,9 +58,9 @@ export const business: BusinessConfig = {
   // Photos libres de droits (CC0), à remplacer par celles de la boutique. Voir README.md.
   hero: { main: '/images/gateau.webp', front: '/images/pile.webp', small: '/images/pizzas.webp' },
 
-  order: {
-    title: 'Qu’est-ce qui vous fait envie ?',
-    subtitle: 'Touchez vos envies, votre message WhatsApp s’écrit tout seul.',
+  products: {
+    title: 'Nos douceurs, sucrées et salées',
+    subtitle: 'Écrivez-nous pour commander.',
     // Sucré : bio Instagram. Mini pizzas : vitrine photographiée par le client.
     items: [
       { title: 'Cookies', photo: '/images/cookies.webp' },
@@ -71,10 +71,8 @@ export const business: BusinessConfig = {
       { title: 'Desserts', photo: '/images/desserts.webp' },
       { title: 'Autres salés', photo: '/images/sales.webp' },
     ],
-    timingLabel: 'Pour quand ?',
-    timings: ['Aujourd’hui', 'Demain', 'Une fête'],
     cta: 'Commander sur WhatsApp',
-    greeting: 'Bonjour Chez Chaimae, je voudrais passer une commande.',
+    message: 'Bonjour Chez Chaimae, je voudrais passer une commande.',
   },
 
   share: {
